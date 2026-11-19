@@ -1,0 +1,1 @@
+Para compilação e execução do programa, usar no terminal/cmd o comando **make**
