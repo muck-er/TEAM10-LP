@@ -52,11 +52,17 @@ int main(){
             case 7:
 
                 break;
+            case 8:
+                ShowInnerProduct(array1);
+                break;
+            case 9:
+                ShowPrimeDecomposition(array1);
+                break;
             case 0:
                 printf("\nA Sair...\n");
                 break;
             default:
-                printf("\nValor fora do intervalo (0 a 6), insira outra vez.\n");
+                printf("\nValor fora do intervalo (0 a 9), insira outra vez.\n");
                 PtoC();
                 break;
         }
