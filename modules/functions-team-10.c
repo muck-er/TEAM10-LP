@@ -1,5 +1,7 @@
 #include "functions-team-10.h"
 
+// lp10ea86flp
+
 // funçao para fazer a limpeza do terminal
 void CleanTerminal(){
     system(CleanTerminalCommand);
@@ -69,6 +71,8 @@ void Interface(){
                   "| 4 -> Construcao de uma matriz 2 por 10, valores do vetor inicial (primeira linha) e por numeros aleatorios (segunda linha)   |\n"
                   "| 5 -> Calculo da divisao de todos os elementos no vetor por 2                                                                 |\n"
                   "| 6 -> Devolucao dos valores em posicoes multiplas de tres do vetor                                                            |\n"
+                  "| 8 -> Leitura de um novo vetor, calculo e devolucao do produto interno com o vetor inicial                                    |\n"
+                  "| 9 -> Apresentacao da decomposicao em numeros primos dos numeros do vetor inicial                                             |\n"
                   "| 0 -> Sair                                                                                                                    |\n"
                   "================================================================================================================================\n"
                   "Inserir uma opcao: ");
@@ -174,6 +178,180 @@ void MultipleOfThreePositions(int array[]){
         if ((i + 1) % 3 == 0){
             printf("Posicao %d: %d\n", i + 1, array[i]);
         }
+    }
+
+    PtoC();
+}
+
+/**
+ * @brief Le do teclado um novo vetor de VECTOR_SIZE inteiros, com validacao.
+ *
+ * Cada valor e pedido repetidamente ate ser um inteiro no intervalo
+ * [VALUE_MIN, VALUE_MAX]. Se a entrada terminar o programa e encerrado
+ *
+ * @param[out] array Vetor de, pelo menos, VECTOR_SIZE posicoes onde os valores sao guardados.
+ */
+void ReadNewVector(int array[]){
+    int num, result;
+
+    printf("Insira %d numeros inteiros para o novo vetor no intervalo de %d a %d\n",
+           VECTOR_SIZE, VALUE_MIN, VALUE_MAX);
+
+    for (int i = 0; i < VECTOR_SIZE; i++){
+        do {
+            printf("Insira %d valor do novo vetor: ", i + 1);
+            result = ReadInteger(&num);
+
+            if (result == -1) {
+                printf("\nEntrada terminada.\n");
+                exit(EXIT_FAILURE);
+            }
+
+            if (result == 0) {
+                printf("Erro: insira um numero inteiro valido!\n");
+            } else if (num < VALUE_MIN || num > VALUE_MAX) {
+                printf("Erro: o numero deve estar entre %d e %d!\n", VALUE_MIN, VALUE_MAX);
+            }
+        } while (result != 1 || num < VALUE_MIN || num > VALUE_MAX);
+
+        array[i] = num;
+    }
+}
+
+/**
+ * @brief Calcula o produto interno (escalar) de dois vetores.
+ *
+ * Define-se como a soma dos produtos dos elementos na mesma posicao:
+ * @f$ a \cdot b = \sum_{i=0}^{n-1} a_i b_i @f$, com n = VECTOR_SIZE.
+ *
+ * @param[in] a Primeiro vetor (VECTOR_SIZE elementos).
+ * @param[in] b Segundo vetor (VECTOR_SIZE elementos).
+ * @return Valor do produto interno de @p a e @p b.
+ */
+long InnerProduct(const int a[], const int b[]){
+    long sum = 0;
+
+    for (int i = 0; i < VECTOR_SIZE; i++){
+        sum += (long)a[i] * b[i];
+    }
+
+    return sum;
+}
+
+/**
+ * @brief Pede um novo vetor ao utilizador e apresenta o produto interno com o vetor inicial.
+ *
+ * Mostra os dois vetores, a expansao termo a termo da soma e o resultado final.
+ *
+ * @param[in] array Vetor inicial (VECTOR_SIZE elementos), nao e modificado.
+ * @see ReadNewVector, InnerProduct
+ */
+void ShowInnerProduct(const int array[]){
+    int second[VECTOR_SIZE];
+
+    CleanTerminal();
+    ReadNewVector(second);
+    CleanTerminal();
+
+    printf("Produto interno\n\n");
+
+    printf("Vetor inicial: ");
+    for (int i = 0; i < VECTOR_SIZE; i++){
+        printf("%d ", array[i]);
+    }
+
+    printf("\nNovo vetor:    ");
+    for (int i = 0; i < VECTOR_SIZE; i++){
+        printf("%d ", second[i]);
+    }
+
+    printf("\n\n");
+    for (int i = 0; i < VECTOR_SIZE; i++){
+        printf("%d*%d%s", array[i], second[i], (i < VECTOR_SIZE - 1) ? " + " : "");
+    }
+    printf(" = %ld\n", InnerProduct(array, second));
+
+    PtoC();
+}
+
+/**
+ * @brief Decompoe um inteiro em fatores primos (divisao por tentativa).
+ *
+ * Os fatores sao escritos em ordem crescente e com repeticao
+ * (por exemplo, 12 -> {2, 2, 3}). O sinal e ignorado (usa-se |number|).
+ * Para 0, 1 e -1 nao existe decomposicao e devolve-se 0.
+ *
+ * @param[in]  number  Numero a decompor.
+ * @param[out] factors Vetor com capacidade minima MAX_PRIME_FACTORS onde sao guardados os fatores.
+ * @return Quantidade de fatores primos escritos em @p factors.
+ */
+int PrimeFactors(int number, int factors[]){
+    long long n = (number < 0) ? -(long long)number : number;
+    int count = 0;
+    if (n < 2){
+        return 0;
+    }
+    for (long long p = 2; p * p <= n; p++){
+        while (n % p == 0){
+            factors[count++] = (int)p;
+            n /= p;
+        }
+    }
+    // o que sobra, se > 1, e um primo
+    if (n > 1){
+        factors[count++] = (int)n;
+    }
+
+    return count;
+}
+
+/**
+ * @brief Apresenta a decomposicao em numeros primos de cada elemento do vetor inicial.
+ *
+ * Fatores repetidos sao agrupados em potencias (12 = 2^2 x 3). Numeros
+ * negativos sao apresentados com o fator -1 (-12 = -1 x 2^2 x 3), e 0 e 1
+ * sao indicados como sem decomposicao.
+ *
+ * @param[in] array Vetor inicial (VECTOR_SIZE elementos), nao e modificado.
+ * @see PrimeFactors
+ */
+void ShowPrimeDecomposition(const int array[]){
+    int factors[MAX_PRIME_FACTORS];
+
+    CleanTerminal();
+    printf("Decomposicao em numeros primos\n\n");
+
+    for (int i = 0; i < VECTOR_SIZE; i++){
+        int count = PrimeFactors(array[i], factors);
+
+        printf("%d = ", array[i]);
+
+        if (count == 0){
+            printf("(sem decomposicao em primos)\n");
+            continue;
+        }
+
+        if (array[i] < 0){
+            printf("-1 x ");
+        }
+        for (int j = 0; j < count; ){
+            int exponent = 1;
+
+            while (j + exponent < count && factors[j + exponent] == factors[j]){
+                exponent++;
+            }
+
+            printf("%d", factors[j]);
+            if (exponent > 1){
+                printf("^%d", exponent);
+            }
+
+            j += exponent;
+            if (j < count){
+                printf(" x ");
+            }
+        }
+        printf("\n");
     }
 
     PtoC();
