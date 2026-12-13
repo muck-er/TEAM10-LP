@@ -2,12 +2,20 @@
 
 // lp10ea86flp
 
-// funçao para fazer a limpeza do terminal
+/**
+ * @brief funçao para fazer a limpeza do terminal
+ *
+ * Executa o comando de limpeza correspondente ao sistema operativo atual.
+ */
 void CleanTerminal(){
     system(CleanTerminalCommand);
 }
 
-// funçao para esperar que o utilizador pressione ENTER
+/**
+ * @brief funçao para esperar que o utilizador pressione ENTER
+ *
+ * Apresenta uma mensagem e descarta caracteres ate encontrar nova linha ou EOF.
+ */
 void PtoC(){
     int character;
 
@@ -15,13 +23,21 @@ void PtoC(){
     while ((character = getchar()) != '\n' && character != EOF);
 }
 
-// funçao para ler um numero inteiro e validar caracteres invalidos
+/**
+ * @brief funçao para ler um numero inteiro e validar caracteres invalidos
+ *
+ * Le um inteiro a partir da entrada padrao e limpa os caracteres restantes da linha.
+ *
+ * @param[out] value Ponteiro onde e guardado o numero inteiro lido.
+ */
 int ReadInteger(int *value){
     int result, character;
 
     result = scanf("%d", value);
 
-    // limpeza dos caracteres restantes na linha introduzida
+    /**
+     * @brief limpeza dos caracteres restantes na linha introduzida
+     */
     while ((character = getchar()) != '\n' && character != EOF);
 
     if (result == EOF) {
@@ -35,7 +51,13 @@ int ReadInteger(int *value){
     return 1;
 }
 
-// funçao para fazer a leitura dos 10 elementos do vetor inicial
+/**
+ * @brief funçao para fazer a leitura dos 10 elementos do vetor inicial
+ *
+ * Solicita 10 valores inteiros no intervalo de 9 a 21 e valida cada entrada.
+ *
+ * @param[out] array Vetor de 10 posicoes onde sao guardados os elementos lidos.
+ */
 void DataReadToArray(int array[]){
     int num, result;
 
@@ -62,7 +84,11 @@ void DataReadToArray(int array[]){
     }
 }
 
-// funçao principal para apresentar o menu ao utilizador
+/**
+ * @brief funçao principal para apresentar o menu ao utilizador
+ *
+ * Imprime no terminal todas as opcoes disponiveis para manipular o vetor inicial.
+ */
 void Interface(){
     printf("============================================================ MENU ==============================================================\n"
                   "| 1 -> Calculo da raiz quadrada de todos os elementos no vetor                                                                 |\n"
@@ -78,21 +104,35 @@ void Interface(){
                   "Inserir uma opcao: ");
 }
 
-// funçao para calcular a raiz quadrada de todos os elementos do vetor dado
+/**
+ * @brief funçao para calcular a raiz quadrada de todos os elementos do vetor dado
+ *
+ * Limpa o ecra, apresenta a raiz quadrada de cada elemento e aguarda Enter.
+ *
+ * @param[in] array Vetor de elementos sobre os quais e calculada a raiz quadrada.
+ */
 void CalcSQRT(int array[]){
     CleanTerminal();
     printf("Raiz quadrada de todos os elementos do vetor\n\n");
 
     for (int i = 0; i < 10; i++){
-        // "\u221a" codigo ANSI para apresentar o simbolo da sqrt
+        /**
+         * @brief "\u221a" codigo ANSI para apresentar o simbolo da sqrt
+         */
         printf("\u221a%d = %.2f\n", array[i], sqrt((double)array[i]));
     }
 
     PtoC();
 }
 
-// funçao para apresentar um elemento aleatorio do vetor
-void RandomElement(int array[]){
+/**
+ * @brief funçao para apresentar um elemento aleatorio do vetor
+ *
+ * Seleciona uma posicao aleatoria do vetor e mostra o respetivo valor.
+ *
+ * @param[in] array Vetor de onde e selecionado um elemento aleatorio.
+ */
+ void RandomElement(int array[]){
     int position;
 
     CleanTerminal();
@@ -104,7 +144,13 @@ void RandomElement(int array[]){
     PtoC();
 }
 
-// funçao para ordenar apenas a primeira metade do vetor
+/**
+ * @brief funçao para ordenar apenas a primeira metade do vetor
+ *
+ * Copia o vetor, ordena por ordem crescente os primeiros elementos e apresenta o resultado.
+ *
+ * @param[in] array Vetor cuja primeira metade e ordenada.
+ */
 void SortFirstHalf(int array[]){
     int sortedArray[10], temp;
 
@@ -114,7 +160,9 @@ void SortFirstHalf(int array[]){
         sortedArray[i] = array[i];
     }
 
-    // ordena a primeira metade do array
+    /**
+    * @brief ordena a primeira metade do array
+    */
     for (int i = 0; i < 4; i++){
         if (sortedArray[i] > sortedArray[i + 1]){
             temp = sortedArray[i];
@@ -135,7 +183,13 @@ void SortFirstHalf(int array[]){
 }
 
 
-// funçao para construir uma matriz 2x10
+/**
+ * @brief funçao para construir uma matriz 2x10
+ *
+ * Preenche a primeira linha com o vetor inicial e a segunda com numeros aleatorios.
+ *
+ * @param[in] array Vetor inicial usado na primeira linha da matriz.
+ */
 void CreateMatrix(int array[]){
     int matrix[2][10];
 
@@ -157,7 +211,13 @@ void CreateMatrix(int array[]){
     PtoC();
 }
 
-// funçao para dividir todos os elementos do vetor por 2
+/**
+ * @brief funçao para dividir todos os elementos do vetor por 2
+ *
+ * Apresenta o resultado da divisao por 2 de cada elemento do vetor.
+ *
+ * @param[in] array Vetor cujos elementos sao divididos por 2.
+ */
 void DivideByTwo(int array[]){
     CleanTerminal();
     printf("Divisao de todos os elementos do vetor por 2\n\n");
@@ -169,7 +229,13 @@ void DivideByTwo(int array[]){
     PtoC();
 }
 
-// funçao para apresentar os valores nas posiçoes multiplas de 3
+/**
+ * @brief funçao para apresentar os valores nas posiçoes multiplas de 3
+ *
+ * Percorre o vetor e exibe os valores cujas posicoes (1-indexadas) sao multiplos de 3.
+ *
+ * @param[in] array Vetor de onde sao lidos os valores nas posicoes multiplas de 3.
+ */
 void MultipleOfThreePositions(int array[]){
     CleanTerminal();
     printf("Valores em posicoes multiplas de tres\n\n");

@@ -2,14 +2,18 @@
 #define FUNCTIONS_TEAM_10_H
 
 
-// deteçao do OS em que o programa esta a correr
+/**
+ * @brief deteçao do OS em que o programa esta a correr
+ */
 #if defined(_WIN32) || defined(_WIN64)
     #define CleanTerminalCommand "cls"
 #else
     #define CleanTerminalCommand "clear"
 #endif
 
-// declaraçao das bibliotecas usadas no programa
+/**
+ * @brief declaraçao das bibliotecas usadas no programa
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -24,7 +28,9 @@
 /** @brief Numero maximo de fatores primos de um int de 32 bits (2^31 tem 31). */
 #define MAX_PRIME_FACTORS 32
 
-// declaração dos prototipos do programa
+/**
+ * @brief declaração dos prototipos do programa
+ */
 void CleanTerminal(void);
 void PtoC(void);
 int ReadInteger(int *value);

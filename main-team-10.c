@@ -4,17 +4,22 @@ int main(){
     int array1[10], opt, result;
 
     CleanTerminal();
-
-    // Chamada da função para obter os 10 elementos do array inicial
+    /**
+    * @brief Chamada da função para obter os 10 elementos do array inicial
+    */
     printf("Valores para o vetor incial\n");
     DataReadToArray(array1);
 
     do {
         CleanTerminal();
-        // Chamada da função do menu
+        /**
+        * @brief Chamada da função do menu
+        */
         Interface();
 
-        // Validação de input para prevenir caracteres
+        /**
+        * @brief Validação de input para prevenir caracteres
+        */
         result = ReadInteger(&opt);
 
         if (result == -1){
@@ -29,7 +34,9 @@ int main(){
             continue;
         }
 
-        // Estrutura para chamar as funções consoante a opção do utilizador
+        /**
+        * @brief Estrutura para chamar as funções consoante a opção do utilizador
+        */
         switch (opt){
             case 1:
                 CalcSQRT(array1);
