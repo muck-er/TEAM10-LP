@@ -7,7 +7,7 @@ HEADERS := $(shell find . -name '*.h')
 
 MAIN_FILE := $(filter main%, $(SOURCES))
 ifeq ($(MAIN_FILE),)
-    EXEC_NAME := programa
+    EXEC_NAME := main-team-10
 else
     EXEC_NAME := $(patsubst %.c,%,$(MAIN_FILE))
 endif

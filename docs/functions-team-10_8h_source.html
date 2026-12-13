@@ -1,0 +1,189 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Trabalho LP - Team10: Código-Fonte de modules/functions-team-10.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Trabalho LP - Team10
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Localizar',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('functions-team-10_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">functions-team-10.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="functions-team-10_8h.html">Ir para a documentação deste ficheiro.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef FUNCTIONS_TEAM_10_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define FUNCTIONS_TEAM_10_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#if defined(_WIN32) || defined(_WIN64)</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">    #define CleanTerminalCommand &quot;cls&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="functions-team-10_8h.html#aae8454c72f1785ff778e08716a3f2c3e">   11</a></span><span class="preprocessor">    #define CleanTerminalCommand &quot;clear&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;math.h&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;time.h&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="functions-team-10_8h.html#a7c78836761fa3b5b124efea237dac70f">   24</a></span><span class="preprocessor">#define VECTOR_SIZE 10</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="functions-team-10_8h.html#a64fe96df05ca2063120bd226fed79cb1">   26</a></span><span class="preprocessor">#define VALUE_MIN 9</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="functions-team-10_8h.html#aacdeb883b8cfc24b1ea6133e987a556d">   28</a></span><span class="preprocessor">#define VALUE_MAX 21</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="functions-team-10_8h.html#a7aed3af4573fd70d2131799a51e9c559">   30</a></span><span class="preprocessor">#define MAX_PRIME_FACTORS 32</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a42f9ca7ef898b7438397e0f019122d4e">CleanTerminal</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#ab793331d20488a5d60adc970c14360c0">PtoC</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keywordtype">int</span> <a class="code hl_function" href="functions-team-10_8h.html#ab73fd6487af0bfbadd51c64764afe676">ReadInteger</a>(<span class="keywordtype">int</span> *value);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#aad666a251198acfdde81927b8a24ada0">DataReadToArray</a>(<span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a5b95d56db4355e5c7d403226729114ed">Interface</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#ac37a1d72381cddb500d71b270ccb07d7">CalcSQRT</a>(<span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a29c546dcf5557acd9c7ada0868e40991">RandomElement</a>(<span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a51d03e8d39f10dbbe7d938c5f1bc468d">SortFirstHalf</a>(<span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a9102e3ed372a46b80bc67d9af8fe9a2d">CreateMatrix</a>(<span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a3b6bb314666d163d8b64adedd11714c5">DivideByTwo</a>(<span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#ab000050a381d2ab029c2e642b3e07417">MultipleOfThreePositions</a>(<span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a0079e5d141e49013a61b7ac7b80f9a93">ReadNewVector</a>(<span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keywordtype">long</span> <a class="code hl_function" href="functions-team-10_8h.html#aec6eebe1af4526134aa404622fb05dcd">InnerProduct</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> a[], <span class="keyword">const</span> <span class="keywordtype">int</span> b[]);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#ac4d5d56e00546eb67e999f252f919422">ShowInnerProduct</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keywordtype">int</span> <a class="code hl_function" href="functions-team-10_8h.html#a16be4ad69e18360036f16161a85bb384">PrimeFactors</a>(<span class="keywordtype">int</span> number, <span class="keywordtype">int</span> factors[]);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a6111fac66102a55d0e477b89ec2d09bd">ShowPrimeDecomposition</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a700eef461f556469bca0d2420d0833f6">PresentationSetProgramName</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *programName);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keywordtype">int</span> <a class="code hl_function" href="functions-team-10_8h.html#a82d2d486e51e638d96a6c0aa3a7d836a">PresentationHandleCliFlags</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> *argv[]);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a5e44a3814fc5611172dc1f5da8750ca7">PresentationShowExtendedMenuPrompt</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#af4e56242a50e01a63851d4e011dea145">PresentationShowHelpMenu</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a5deae712f00273cab26ebb1aa090e8f5">DomainSortVectorAscending</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> source[], <span class="keywordtype">int</span> destination[], <span class="keywordtype">int</span> size);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a7824efedc1c2cfe2c882b13ca301cab8">DomainComputeOuterProductMatrix</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> source[], <span class="keywordtype">long</span> matrix[<a class="code hl_define" href="functions-team-10_8h.html#a7c78836761fa3b5b124efea237dac70f">VECTOR_SIZE</a>][<a class="code hl_define" href="functions-team-10_8h.html#a7c78836761fa3b5b124efea237dac70f">VECTOR_SIZE</a>]);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="keywordtype">double</span> <a class="code hl_function" href="functions-team-10_8h.html#af897192094877913a5681c1a3b85aa46">DomainCalculateDeterminant</a>(<span class="keyword">const</span> <span class="keywordtype">long</span> matrix[<a class="code hl_define" href="functions-team-10_8h.html#a7c78836761fa3b5b124efea237dac70f">VECTOR_SIZE</a>][<a class="code hl_define" href="functions-team-10_8h.html#a7c78836761fa3b5b124efea237dac70f">VECTOR_SIZE</a>]);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a2e7470d9a30e8958391c799835c56e15">PresentationShowOuterProductMatrix</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="keywordtype">void</span> <a class="code hl_function" href="functions-team-10_8h.html#a7e2e25cb407da56e294b00aa2a3f171b">PresentationShowMatrixDeterminant</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> array[]);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a0079e5d141e49013a61b7ac7b80f9a93"><div class="ttname"><a href="functions-team-10_8h.html#a0079e5d141e49013a61b7ac7b80f9a93">ReadNewVector</a></div><div class="ttdeci">void ReadNewVector(int array[])</div><div class="ttdoc">Le do teclado um novo vetor de VECTOR_SIZE inteiros, com validacao.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:256</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a16be4ad69e18360036f16161a85bb384"><div class="ttname"><a href="functions-team-10_8h.html#a16be4ad69e18360036f16161a85bb384">PrimeFactors</a></div><div class="ttdeci">int PrimeFactors(int number, int factors[])</div><div class="ttdoc">Decompoe um inteiro em fatores primos (divisao por tentativa).</div><div class="ttdef"><b>Definição</b> functions-team-10.c:350</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a29c546dcf5557acd9c7ada0868e40991"><div class="ttname"><a href="functions-team-10_8h.html#a29c546dcf5557acd9c7ada0868e40991">RandomElement</a></div><div class="ttdeci">void RandomElement(int array[])</div><div class="ttdoc">funçao para apresentar um elemento aleatorio do vetor</div><div class="ttdef"><b>Definição</b> functions-team-10.c:133</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a2e7470d9a30e8958391c799835c56e15"><div class="ttname"><a href="functions-team-10_8h.html#a2e7470d9a30e8958391c799835c56e15">PresentationShowOuterProductMatrix</a></div><div class="ttdeci">void PresentationShowOuterProductMatrix(const int array[])</div><div class="ttdoc">Apresenta a matriz 10x10 resultante do produto do vetor inicial pelo ordenado.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:640</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a3b6bb314666d163d8b64adedd11714c5"><div class="ttname"><a href="functions-team-10_8h.html#a3b6bb314666d163d8b64adedd11714c5">DivideByTwo</a></div><div class="ttdeci">void DivideByTwo(int array[])</div><div class="ttdoc">funçao para dividir todos os elementos do vetor por 2</div><div class="ttdef"><b>Definição</b> functions-team-10.c:217</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a42f9ca7ef898b7438397e0f019122d4e"><div class="ttname"><a href="functions-team-10_8h.html#a42f9ca7ef898b7438397e0f019122d4e">CleanTerminal</a></div><div class="ttdeci">void CleanTerminal(void)</div><div class="ttdoc">declaração dos prototipos do programa</div><div class="ttdef"><b>Definição</b> functions-team-10.c:12</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a51d03e8d39f10dbbe7d938c5f1bc468d"><div class="ttname"><a href="functions-team-10_8h.html#a51d03e8d39f10dbbe7d938c5f1bc468d">SortFirstHalf</a></div><div class="ttdeci">void SortFirstHalf(int array[])</div><div class="ttdoc">funçao para ordenar apenas a primeira metade do vetor</div><div class="ttdef"><b>Definição</b> functions-team-10.c:152</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a5b95d56db4355e5c7d403226729114ed"><div class="ttname"><a href="functions-team-10_8h.html#a5b95d56db4355e5c7d403226729114ed">Interface</a></div><div class="ttdeci">void Interface(void)</div><div class="ttdoc">funçao principal para apresentar o menu ao utilizador</div><div class="ttdef"><b>Definição</b> functions-team-10.c:92</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a5deae712f00273cab26ebb1aa090e8f5"><div class="ttname"><a href="functions-team-10_8h.html#a5deae712f00273cab26ebb1aa090e8f5">DomainSortVectorAscending</a></div><div class="ttdeci">void DomainSortVectorAscending(const int source[], int destination[], int size)</div><div class="ttdoc">Ordena uma copia de um vetor por ordem crescente sem alterar o original.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:530</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a5e44a3814fc5611172dc1f5da8750ca7"><div class="ttname"><a href="functions-team-10_8h.html#a5e44a3814fc5611172dc1f5da8750ca7">PresentationShowExtendedMenuPrompt</a></div><div class="ttdeci">void PresentationShowExtendedMenuPrompt(void)</div><div class="ttdoc">Apresenta o menu completo com as opcoes base e adicionais.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:492</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a6111fac66102a55d0e477b89ec2d09bd"><div class="ttname"><a href="functions-team-10_8h.html#a6111fac66102a55d0e477b89ec2d09bd">ShowPrimeDecomposition</a></div><div class="ttdeci">void ShowPrimeDecomposition(const int array[])</div><div class="ttdoc">Apresenta a decomposicao em numeros primos de cada elemento do vetor inicial.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:380</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a700eef461f556469bca0d2420d0833f6"><div class="ttname"><a href="functions-team-10_8h.html#a700eef461f556469bca0d2420d0833f6">PresentationSetProgramName</a></div><div class="ttdeci">void PresentationSetProgramName(const char *programName)</div><div class="ttdoc">Regista o nome do executavel para ser usado na ajuda.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:458</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a7824efedc1c2cfe2c882b13ca301cab8"><div class="ttname"><a href="functions-team-10_8h.html#a7824efedc1c2cfe2c882b13ca301cab8">DomainComputeOuterProductMatrix</a></div><div class="ttdeci">void DomainComputeOuterProductMatrix(const int source[], long matrix[VECTOR_SIZE][VECTOR_SIZE])</div><div class="ttdoc">Calcula a matriz 10x10 resultante do produto externo.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:556</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a7c78836761fa3b5b124efea237dac70f"><div class="ttname"><a href="functions-team-10_8h.html#a7c78836761fa3b5b124efea237dac70f">VECTOR_SIZE</a></div><div class="ttdeci">#define VECTOR_SIZE</div><div class="ttdoc">declaraçao das bibliotecas usadas no programa</div><div class="ttdef"><b>Definição</b> functions-team-10.h:24</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a7e2e25cb407da56e294b00aa2a3f171b"><div class="ttname"><a href="functions-team-10_8h.html#a7e2e25cb407da56e294b00aa2a3f171b">PresentationShowMatrixDeterminant</a></div><div class="ttdeci">void PresentationShowMatrixDeterminant(const int array[])</div><div class="ttdoc">Apresenta o determinante da matriz 10x10.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:677</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a82d2d486e51e638d96a6c0aa3a7d836a"><div class="ttname"><a href="functions-team-10_8h.html#a82d2d486e51e638d96a6c0aa3a7d836a">PresentationHandleCliFlags</a></div><div class="ttdeci">int PresentationHandleCliFlags(int argc, char *argv[])</div><div class="ttdoc">Verifica as flags da linha de comandos antes de iniciar o programa.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:473</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_a9102e3ed372a46b80bc67d9af8fe9a2d"><div class="ttname"><a href="functions-team-10_8h.html#a9102e3ed372a46b80bc67d9af8fe9a2d">CreateMatrix</a></div><div class="ttdeci">void CreateMatrix(int array[])</div><div class="ttdoc">funçao para construir uma matriz 2x10</div><div class="ttdef"><b>Definição</b> functions-team-10.c:189</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_aad666a251198acfdde81927b8a24ada0"><div class="ttname"><a href="functions-team-10_8h.html#aad666a251198acfdde81927b8a24ada0">DataReadToArray</a></div><div class="ttdeci">void DataReadToArray(int array[])</div><div class="ttdoc">funçao para fazer a leitura dos 10 elementos do vetor inicial</div><div class="ttdef"><b>Definição</b> functions-team-10.c:61</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_ab000050a381d2ab029c2e642b3e07417"><div class="ttname"><a href="functions-team-10_8h.html#ab000050a381d2ab029c2e642b3e07417">MultipleOfThreePositions</a></div><div class="ttdeci">void MultipleOfThreePositions(int array[])</div><div class="ttdoc">funçao para apresentar os valores nas posiçoes multiplas de 3</div><div class="ttdef"><b>Definição</b> functions-team-10.c:235</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_ab73fd6487af0bfbadd51c64764afe676"><div class="ttname"><a href="functions-team-10_8h.html#ab73fd6487af0bfbadd51c64764afe676">ReadInteger</a></div><div class="ttdeci">int ReadInteger(int *value)</div><div class="ttdoc">funçao para ler um numero inteiro e validar caracteres invalidos</div><div class="ttdef"><b>Definição</b> functions-team-10.c:35</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_ab793331d20488a5d60adc970c14360c0"><div class="ttname"><a href="functions-team-10_8h.html#ab793331d20488a5d60adc970c14360c0">PtoC</a></div><div class="ttdeci">void PtoC(void)</div><div class="ttdoc">funçao para esperar que o utilizador pressione ENTER</div><div class="ttdef"><b>Definição</b> functions-team-10.c:21</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_ac37a1d72381cddb500d71b270ccb07d7"><div class="ttname"><a href="functions-team-10_8h.html#ac37a1d72381cddb500d71b270ccb07d7">CalcSQRT</a></div><div class="ttdeci">void CalcSQRT(int array[])</div><div class="ttdoc">funçao para calcular a raiz quadrada de todos os elementos do vetor dado</div><div class="ttdef"><b>Definição</b> functions-team-10.c:114</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_ac4d5d56e00546eb67e999f252f919422"><div class="ttname"><a href="functions-team-10_8h.html#ac4d5d56e00546eb67e999f252f919422">ShowInnerProduct</a></div><div class="ttdeci">void ShowInnerProduct(const int array[])</div><div class="ttdoc">Pede um novo vetor ao utilizador e apresenta o produto interno com o vetor inicial.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:311</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_aec6eebe1af4526134aa404622fb05dcd"><div class="ttname"><a href="functions-team-10_8h.html#aec6eebe1af4526134aa404622fb05dcd">InnerProduct</a></div><div class="ttdeci">long InnerProduct(const int a[], const int b[])</div><div class="ttdoc">Calcula o produto interno (escalar) de dois vetores.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:293</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_af4e56242a50e01a63851d4e011dea145"><div class="ttname"><a href="functions-team-10_8h.html#af4e56242a50e01a63851d4e011dea145">PresentationShowHelpMenu</a></div><div class="ttdeci">void PresentationShowHelpMenu(void)</div><div class="ttdoc">Apresenta a pagina de ajuda interativa (Opcao 7 do menu).</div><div class="ttdef"><b>Definição</b> functions-team-10.c:515</div></div>
+<div class="ttc" id="afunctions-team-10_8h_html_af897192094877913a5681c1a3b85aa46"><div class="ttname"><a href="functions-team-10_8h.html#af897192094877913a5681c1a3b85aa46">DomainCalculateDeterminant</a></div><div class="ttdeci">double DomainCalculateDeterminant(const long matrix[VECTOR_SIZE][VECTOR_SIZE])</div><div class="ttdoc">Calcula o determinante de uma matriz quadrada usando Eliminacao de Gauss.</div><div class="ttdef"><b>Definição</b> functions-team-10.c:578</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_e05d7e2b1ecd646af5bb94391405f3b5.html">modules</a></li><li class="navelem"><a href="functions-team-10_8h.html">functions-team-10.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 // lp10ea86flp
 
+static const char *g_programName = "programa";
+
 /**
  * @brief funçao para fazer a limpeza do terminal
  *
@@ -35,9 +37,7 @@ int ReadInteger(int *value){
 
     result = scanf("%d", value);
 
-    /**
-     * @brief limpeza dos caracteres restantes na linha introduzida
-     */
+    // limpeza dos caracteres restantes na linha introduzida
     while ((character = getchar()) != '\n' && character != EOF);
 
     if (result == EOF) {
@@ -116,9 +116,7 @@ void CalcSQRT(int array[]){
     printf("Raiz quadrada de todos os elementos do vetor\n\n");
 
     for (int i = 0; i < 10; i++){
-        /**
-         * @brief "\u221a" codigo ANSI para apresentar o simbolo da sqrt
-         */
+        // "\u221a" codigo ANSI para apresentar o simbolo da sqrt
         printf("\u221a%d = %.2f\n", array[i], sqrt((double)array[i]));
     }
 
@@ -132,7 +130,7 @@ void CalcSQRT(int array[]){
  *
  * @param[in] array Vetor de onde e selecionado um elemento aleatorio.
  */
- void RandomElement(int array[]){
+void RandomElement(int array[]){
     int position;
 
     CleanTerminal();
@@ -160,9 +158,7 @@ void SortFirstHalf(int array[]){
         sortedArray[i] = array[i];
     }
 
-    /**
-    * @brief ordena a primeira metade do array
-    */
+    // ordena a primeira metade do array
     for (int i = 0; i < 4; i++){
         if (sortedArray[i] > sortedArray[i + 1]){
             temp = sortedArray[i];
@@ -419,6 +415,281 @@ void ShowPrimeDecomposition(const int array[]){
         }
         printf("\n");
     }
+
+    PtoC();
+}
+
+/**
+ * @brief Exibe o texto de ajuda completo.
+ *
+ * Imprime a utilizacao com o nome do programa, a descricao e a lista de opcoes.
+ *
+ * @param[in] programName Nome ou caminho do executavel apresentado na ajuda.
+ */
+static void PrintHelpContent(const char *programName) {
+    printf("============================================================ AJUDA =============================================================\n");
+    printf("Utilizacao: %s [--help]\n\n", programName);
+    printf("Descricao:\n");
+    printf("  Programa de operacoes estatisticas e matriciais sobre um vetor de %d inteiros (intervalo [%d, %d]).\n\n",
+           VECTOR_SIZE, VALUE_MIN, VALUE_MAX);
+    printf("Opcoes do Menu:\n");
+    printf("  1  -> Raiz quadrada de cada elemento do vetor\n");
+    printf("  2  -> Elemento aleatorio do vetor\n");
+    printf("  3  -> Ordenacao crescente da primeira metade do vetor\n");
+    printf("  4  -> Matriz 2x10 (linha 1: vetor inicial | linha 2: valores aleatorios)\n");
+    printf("  5  -> Divisao de todos os elementos por 2\n");
+    printf("  6  -> Valores nas posicoes multiplas de 3\n");
+    printf("  7  -> Apresentar esta pagina de ajuda\n");
+    printf("  8  -> Leitura de novo vetor e calculo do produto interno\n");
+    printf("  9  -> Decomposicao em fatores primos dos elementos do vetor\n");
+    printf("  10 -> Matriz 10x10 resultante do produto do vetor inicial pelo vetor ordenado\n");
+    printf("  11 -> Calculo do determinante da matriz 10x10 gerada na opcao 10\n");
+    printf("  0  -> Sair do programa\n");
+    printf("================================================================================================================================\n");
+}
+
+/**
+ * @brief Regista o nome do executavel para ser usado na ajuda.
+ *
+ * Atualiza o nome guardado se o parametro for nao nulo e nao vazio.
+ *
+ * @param[in] programName Nome ou caminho do executavel.
+ */
+void PresentationSetProgramName(const char *programName) {
+    if (programName != NULL && programName[0] != '\0') {
+        g_programName = programName;
+    }
+}
+
+/**
+ * @brief Intercepta a execucao via terminal antes de pedir dados ao utilizador.
+ *
+ * Verifica se foi passada a flag "--help" e, em caso afirmativo, apresenta a ajuda.
+ *
+ * @param[in] argc Numero de argumentos da linha de comandos.
+ * @param[in] argv Vetor de argumentos da linha de comandos.
+ * @return 1 se a flag "--help" foi tratada, ou 0 caso contrario.
+ */
+int PresentationHandleCliFlags(int argc, char *argv[]) {
+    if (argc > 0 && argv != NULL && argv[0] != NULL && argv[0][0] != '\0') {
+        g_programName = argv[0];
+    }
+
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--help") == 0) {
+            PrintHelpContent(g_programName);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/**
+ * @brief Apresenta o menu completo com as opcoes base e adicionais.
+ *
+ * Exibe todas as opcoes (0 a 11) num unico bloco e solicita a escolha ao utilizador.
+ */
+void PresentationShowExtendedMenuPrompt(void) {
+    printf("============================================================ MENU ==============================================================\n"
+           "| 1  -> Calculo da raiz quadrada de todos os elementos no vetor                                                                |\n"
+           "| 2  -> Retorno de um elemento aleatorio do vetor                                                                              |\n"
+           "| 3  -> Devolucao do vetor com a primeira metade dos valores ordenada por ordem crescente                                      |\n"
+           "| 4  -> Construcao de uma matriz 2 por 10, valores do vetor inicial (primeira linha) e por numeros aleatorios (segunda linha)  |\n"
+           "| 5  -> Calculo da divisao de todos os elementos no vetor por 2                                                                |\n"
+           "| 6  -> Devolucao dos valores em posicoes multiplas de tres do vetor                                                           |\n"
+           "| 7  -> Pagina de Ajuda                                                                                                        |\n"
+           "| 8  -> Leitura de um novo vetor, calculo e devolucao do produto interno com o vetor inicial                                   |\n"
+           "| 9  -> Apresentacao da decomposicao em numeros primos dos numeros do vetor inicial                                            |\n"
+           "| 10 -> Matriz 10x10 (Vetor Inicial x Vetor Ordenado)                                                                          |\n"
+           "| 11 -> Determinante da Matriz 10x10                                                                                           |\n"
+           "| 0  -> Sair                                                                                                                   |\n"
+           "================================================================================================================================\n"
+           "Insira a opcao pretendida (0 a 11): ");
+}
+
+/**
+ * @brief Apresenta a pagina de ajuda interativa (Opcao 7 do menu).
+ *
+ * Limpa o ecra, imprime a ajuda com o nome do executavel e aguarda que o utilizador pressione Enter.
+ */
+void PresentationShowHelpMenu(void) {
+    CleanTerminal();
+    PrintHelpContent(g_programName);
+    PtoC();
+}
+
+/**
+ * @brief Ordena uma copia de um vetor por ordem crescente sem alterar o original.
+ *
+ * Copia os elementos de origem para o destino e aplica Bubble Sort.
+ *
+ * @param[in]  source      Vetor de origem.
+ * @param[out] destination Vetor de destino onde fica a copia ordenada.
+ * @param[in]  size        Numero de elementos dos vetores.
+ */
+void DomainSortVectorAscending(const int source[], int destination[], int size) {
+    // Copia o vetor original e aplica Bubble Sort para obter a ordem crescente
+    for (int i = 0; i < size; i++) {
+        destination[i] = source[i];
+    }
+
+    for (int i = 0; i < size - 1; i++) {
+        for (int j = 0; j < size - 1 - i; j++) {
+            if (destination[j] > destination[j + 1]) {
+                int temp = destination[j];
+                destination[j] = destination[j + 1];
+                destination[j + 1] = temp;
+            }
+        }
+    }
+}
+
+/**
+ * @brief Calcula a matriz 10x10 resultante do produto externo.
+ *
+ * Multiplica cada elemento do vetor inicial (linhas) por cada elemento do vetor
+ * ordenado por ordem crescente (colunas).
+ *
+ * @param[in]  source Vetor inicial com VECTOR_SIZE elementos.
+ * @param[out] matrix Matriz VECTOR_SIZE x VECTOR_SIZE onde e guardado o resultado.
+ */
+void DomainComputeOuterProductMatrix(const int source[], long matrix[VECTOR_SIZE][VECTOR_SIZE]) {
+    int sorted[VECTOR_SIZE];
+    DomainSortVectorAscending(source, sorted, VECTOR_SIZE);
+
+    // Gera a matriz 10x10 multiplicando cada elemento do vetor original (linhas)
+    // por cada elemento do vetor ordenado (colunas)
+    for (int i = 0; i < VECTOR_SIZE; i++) {
+        for (int j = 0; j < VECTOR_SIZE; j++) {
+            matrix[i][j] = (long)source[i] * sorted[j];
+        }
+    }
+}
+
+/**
+ * @brief Calcula o determinante atraves de Eliminacao de Gauss com pivoteamento parcial.
+ *
+ * Converte a matriz para dupla precisao, escalona por eliminacao com troca de linhas
+ * pelo maior pivo e devolve o determinante.
+ *
+ * @param[in] matrix Matriz quadrada VECTOR_SIZE x VECTOR_SIZE.
+ * @return Determinante da matriz.
+ */
+double DomainCalculateDeterminant(const long matrix[VECTOR_SIZE][VECTOR_SIZE]) {
+    double temp[VECTOR_SIZE][VECTOR_SIZE];
+    double det = 1.0;
+
+    // Copia os valores inteiros para uma matriz de double para evitar perda de precisao nas divisoes
+    for (int i = 0; i < VECTOR_SIZE; i++) {
+        for (int j = 0; j < VECTOR_SIZE; j++) {
+            temp[i][j] = (double)matrix[i][j];
+        }
+    }
+
+    for (int i = 0; i < VECTOR_SIZE; i++) {
+        // Procura o maior pivo na coluna atual para estabilidade numerica
+        int pivotRow = i;
+        double maxVal = fabs(temp[i][i]);
+
+        for (int row = i + 1; row < VECTOR_SIZE; row++) {
+            if (fabs(temp[row][i]) > maxVal) {
+                maxVal = fabs(temp[row][i]);
+                pivotRow = row;
+            }
+        }
+
+        // Se o pivo for praticamente zero, a matriz e singular (determinante = 0)
+        if (maxVal < 1e-9) {
+            return 0.0;
+        }
+
+        // Troca as linhas se o melhor pivo nao estiver na diagonal principal
+        // Cada troca de linhas inverte o sinal do determinante
+        if (pivotRow != i) {
+            for (int col = i; col < VECTOR_SIZE; col++) {
+                double swap = temp[i][col];
+                temp[i][col] = temp[pivotRow][col];
+                temp[pivotRow][col] = swap;
+            }
+            det = -det;
+        }
+
+        // Acumula o elemento da diagonal principal no determinante
+        det *= temp[i][i];
+
+        // Zera os elementos abaixo do pivo na coluna atual
+        for (int row = i + 1; row < VECTOR_SIZE; row++) {
+            double factor = temp[row][i] / temp[i][i];
+            for (int col = i; col < VECTOR_SIZE; col++) {
+                temp[row][col] -= factor * temp[i][col];
+            }
+        }
+    }
+
+    return det;
+}
+
+/**
+ * @brief Apresenta a matriz 10x10 (Vetor Inicial x Vetor Ordenado).
+ *
+ * Ordena uma copia do vetor inicial, calcula a matriz 10x10 do produto externo,
+ * imprime os vetores e a matriz e aguarda Enter.
+ *
+ * @param[in] array Vetor inicial (VECTOR_SIZE elementos), nao e modificado.
+ */
+void PresentationShowOuterProductMatrix(const int array[]) {
+    int sorted[VECTOR_SIZE];
+    long matrix[VECTOR_SIZE][VECTOR_SIZE];
+
+    CleanTerminal();
+    DomainSortVectorAscending(array, sorted, VECTOR_SIZE);
+    DomainComputeOuterProductMatrix(array, matrix);
+
+    printf("Matriz 10x10 (Vetor Inicial x Vetor Ordenado)\n\n");
+    printf("Vetor Inicial:  ");
+    for (int i = 0; i < VECTOR_SIZE; i++) {
+        printf("%4d ", array[i]);
+    }
+    printf("\nVetor Ordenado: ");
+    for (int i = 0; i < VECTOR_SIZE; i++) {
+        printf("%4d ", sorted[i]);
+    }
+    printf("\n\nResultado M[i][j] = v_inicial[i] * v_ordenado[j]:\n\n");
+
+    for (int i = 0; i < VECTOR_SIZE; i++) {
+        for (int j = 0; j < VECTOR_SIZE; j++) {
+            printf("%5ld ", matrix[i][j]);
+        }
+        printf("\n");
+    }
+
+    PtoC();
+}
+
+/**
+ * @brief Apresenta o determinante da matriz 10x10.
+ *
+ * Gera a matriz 10x10, calcula o determinante, normaliza valores proximos de zero
+ * e mostra o resultado com uma nota explicativa.
+ *
+ * @param[in] array Vetor inicial (VECTOR_SIZE elementos), nao e modificado.
+ */
+void PresentationShowMatrixDeterminant(const int array[]) {
+    long matrix[VECTOR_SIZE][VECTOR_SIZE];
+
+    CleanTerminal();
+    DomainComputeOuterProductMatrix(array, matrix);
+    double det = DomainCalculateDeterminant(matrix);
+
+    // Normaliza -0.00 para 0.00 na exibicao
+    if (fabs(det) < 1e-9) {
+        det = 0.0;
+    }
+
+    printf("Determinante da Matriz 10x10\n\n");
+    printf("Determinante = %.2f\n", det);
+    printf("\nNota matematica: Como a matriz resulta do produto externo de dois vetores,\n"
+           "todas as suas linhas sao linearmente dependentes (posto <= 1), pelo que o determinante e 0.\n");
 
     PtoC();
 }

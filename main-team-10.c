@@ -1,25 +1,35 @@
 #include "modules/functions-team-10.h"
 
-int main(){
+/**
+ * @brief Função principal do programa.
+ *
+ * Lê o vetor inicial, apresenta o menu interativo e executa a operação
+ * escolhida pelo utilizador até ser selecionada a opção de saída.
+ *
+ * @param[in] argc Numero de argumentos da linha de comandos.
+ * @param[in] argv Vetor de argumentos da linha de comandos.
+ * @return 0 quando o programa termina com sucesso.
+ */
+int main(int argc, char *argv[]){
+    PresentationSetProgramName((argc > 0) ? argv[0] : NULL);
+
+    if(PresentationHandleCliFlags(argc, argv)){
+        return  0;
+    }
     int array1[10], opt, result;
 
     CleanTerminal();
-    /**
-    * @brief Chamada da função para obter os 10 elementos do array inicial
-    */
+
+    // Chamada da função para obter os 10 elementos do array inicial
     printf("Valores para o vetor incial\n");
     DataReadToArray(array1);
 
     do {
         CleanTerminal();
-        /**
-        * @brief Chamada da função do menu
-        */
-        Interface();
+        // Chamada da função do menu completo
+        PresentationShowExtendedMenuPrompt();
 
-        /**
-        * @brief Validação de input para prevenir caracteres
-        */
+        // Validação de input para prevenir caracteres
         result = ReadInteger(&opt);
 
         if (result == -1){
@@ -34,9 +44,7 @@ int main(){
             continue;
         }
 
-        /**
-        * @brief Estrutura para chamar as funções consoante a opção do utilizador
-        */
+        // Estrutura para chamar as funções consoante a opção do utilizador
         switch (opt){
             case 1:
                 CalcSQRT(array1);
@@ -57,7 +65,7 @@ int main(){
                 MultipleOfThreePositions(array1);
                 break;
             case 7:
-
+                PresentationShowHelpMenu();
                 break;
             case 8:
                 ShowInnerProduct(array1);
@@ -65,11 +73,17 @@ int main(){
             case 9:
                 ShowPrimeDecomposition(array1);
                 break;
+            case 10:
+                PresentationShowOuterProductMatrix(array1);
+                break;
+            case 11:
+                PresentationShowMatrixDeterminant(array1);
+                break;
             case 0:
                 printf("\nA Sair...\n");
                 break;
             default:
-                printf("\nValor fora do intervalo (0 a 9), insira outra vez.\n");
+                printf("\nValor fora do intervalo (0 a 11), insira outra vez.\n");
                 PtoC();
                 break;
         }

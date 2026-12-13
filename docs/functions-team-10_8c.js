@@ -1,0 +1,28 @@
+var functions_team_10_8c =
+[
+    [ "CalcSQRT", "functions-team-10_8c.html#ac37a1d72381cddb500d71b270ccb07d7", null ],
+    [ "CleanTerminal", "functions-team-10_8c.html#aea8dfb64c09d73f056743a388345a7a9", null ],
+    [ "CreateMatrix", "functions-team-10_8c.html#a9102e3ed372a46b80bc67d9af8fe9a2d", null ],
+    [ "DataReadToArray", "functions-team-10_8c.html#aad666a251198acfdde81927b8a24ada0", null ],
+    [ "DivideByTwo", "functions-team-10_8c.html#a3b6bb314666d163d8b64adedd11714c5", null ],
+    [ "DomainCalculateDeterminant", "functions-team-10_8c.html#af897192094877913a5681c1a3b85aa46", null ],
+    [ "DomainComputeOuterProductMatrix", "functions-team-10_8c.html#a7824efedc1c2cfe2c882b13ca301cab8", null ],
+    [ "DomainSortVectorAscending", "functions-team-10_8c.html#a5deae712f00273cab26ebb1aa090e8f5", null ],
+    [ "InnerProduct", "functions-team-10_8c.html#aec6eebe1af4526134aa404622fb05dcd", null ],
+    [ "Interface", "functions-team-10_8c.html#a83810324f317a9f39590b0c50992888c", null ],
+    [ "MultipleOfThreePositions", "functions-team-10_8c.html#ab000050a381d2ab029c2e642b3e07417", null ],
+    [ "PresentationHandleCliFlags", "functions-team-10_8c.html#a82d2d486e51e638d96a6c0aa3a7d836a", null ],
+    [ "PresentationSetProgramName", "functions-team-10_8c.html#a700eef461f556469bca0d2420d0833f6", null ],
+    [ "PresentationShowExtendedMenuPrompt", "functions-team-10_8c.html#a5e44a3814fc5611172dc1f5da8750ca7", null ],
+    [ "PresentationShowHelpMenu", "functions-team-10_8c.html#af4e56242a50e01a63851d4e011dea145", null ],
+    [ "PresentationShowMatrixDeterminant", "functions-team-10_8c.html#a7e2e25cb407da56e294b00aa2a3f171b", null ],
+    [ "PresentationShowOuterProductMatrix", "functions-team-10_8c.html#a2e7470d9a30e8958391c799835c56e15", null ],
+    [ "PrimeFactors", "functions-team-10_8c.html#a16be4ad69e18360036f16161a85bb384", null ],
+    [ "PtoC", "functions-team-10_8c.html#a7d19f858d6c16232b4d589324e0b51bf", null ],
+    [ "RandomElement", "functions-team-10_8c.html#a29c546dcf5557acd9c7ada0868e40991", null ],
+    [ "ReadInteger", "functions-team-10_8c.html#ab73fd6487af0bfbadd51c64764afe676", null ],
+    [ "ReadNewVector", "functions-team-10_8c.html#a0079e5d141e49013a61b7ac7b80f9a93", null ],
+    [ "ShowInnerProduct", "functions-team-10_8c.html#ac4d5d56e00546eb67e999f252f919422", null ],
+    [ "ShowPrimeDecomposition", "functions-team-10_8c.html#a6111fac66102a55d0e477b89ec2d09bd", null ],
+    [ "SortFirstHalf", "functions-team-10_8c.html#a51d03e8d39f10dbbe7d938c5f1bc468d", null ]
+];
